@@ -1,0 +1,140 @@
+/* The Letter Forge — the forge's look. One job: every colour, size and
+   layout rule, so the game reads at a glance when its screenshots shrink.
+   No web fonts, no images, no network: system fonts and CSS only. */
+:root {
+  --coal: #17100a;
+  --coal2: #241a10;
+  --panel: #2b1f13;
+  --panel2: #37281a;
+  --cream: #f5e9d3;
+  --dim: #c9b18c;
+  --gold: #e8a91c;
+  --gold2: #f5c04a;
+  --ember: #f97316;
+  --ember2: #ea580c;
+  --red: #ef4444;
+  --green: #4ade80;
+  --line: #4a3421;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  background: radial-gradient(1200px 700px at 50% -10%, #3d2410 0%, var(--coal) 55%, #100a06 100%);
+  color: var(--cream);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+#app { max-width: 1080px; margin: 0 auto; padding: 14px 20px 20px; min-height: 100%; }
+
+/* ---- header ---- */
+header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 2px 12px; border-bottom: 2px solid var(--line);
+}
+h1 { font-family: Georgia, "Times New Roman", serif; font-size: 30px; margin: 0; letter-spacing: 2px; color: var(--gold2); }
+h1 small { display: block; font-size: 12px; letter-spacing: 4px; color: var(--dim); font-family: system-ui, sans-serif; }
+.hud { display: flex; gap: 18px; align-items: center; font-size: 15px; }
+.hud b { color: var(--gold2); font-size: 19px; }
+.flames { display: flex; gap: 6px; }
+.flame {
+  width: 20px; height: 26px; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(circle at 50% 78%, #fde68a 0%, var(--ember) 45%, #b91c1c 100%);
+  box-shadow: 0 0 12px rgba(249, 115, 22, .8);
+  transform: rotate(-6deg);
+}
+.flame.out { background: #3a2c1e; box-shadow: none; transform: rotate(-6deg); }
+.combo { color: var(--ember); font-weight: 700; }
+.combo.zero { color: var(--dim); font-weight: 400; }
+
+/* ---- order card ---- */
+.order {
+  margin: 14px auto 10px; max-width: 760px; text-align: center;
+  background: linear-gradient(180deg, var(--panel2), var(--panel));
+  border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px 14px;
+  box-shadow: 0 4px 24px rgba(0,0,0,.45);
+}
+.order .label { font-size: 12px; letter-spacing: 3px; color: var(--dim); }
+.order .pattern { font-family: Georgia, serif; font-size: 26px; margin: 4px 0 2px; color: var(--cream); }
+.order .hint { font-size: 13px; color: var(--dim); }
+
+/* ---- word tray ---- */
+.tray {
+  display: flex; gap: 8px; justify-content: center; min-height: 64px; margin: 12px 0 4px;
+}
+.slot {
+  width: 56px; height: 56px; border-radius: 10px;
+  border: 2px dashed #5b4226; display: flex; align-items: center; justify-content: center;
+  font-family: Georgia, serif; font-size: 30px; font-weight: 700; color: var(--gold2);
+  background: rgba(0,0,0,.25);
+}
+.slot.filled { border: 2px solid var(--gold); background: linear-gradient(180deg, #4a3416, #2e2010); box-shadow: 0 3px 10px rgba(0,0,0,.5); cursor: pointer; }
+.slot.filled:hover { border-color: var(--red); color: var(--red); }
+
+/* ---- feedback ---- */
+.feedback { text-align: center; min-height: 26px; font-size: 16px; margin: 4px 0 10px; }
+.feedback.good { color: var(--green); font-weight: 700; }
+.feedback.bad { color: var(--red); font-weight: 700; }
+.feedback.info { color: var(--dim); }
+
+/* ---- rack ---- */
+.rack { display: flex; gap: 10px; justify-content: center; margin: 8px 0 14px; }
+.tile {
+  width: 62px; height: 62px; border-radius: 10px; cursor: pointer;
+  border: 1px solid #6b4a1f;
+  background: linear-gradient(180deg, #f7e3b0 0%, #e8c877 55%, #c99a3f 100%);
+  color: #3a2408; font-family: Georgia, serif; font-size: 32px; font-weight: 700;
+  box-shadow: 0 4px 0 #8a6420, 0 6px 14px rgba(0,0,0,.5);
+}
+.tile:hover { transform: translateY(-4px); }
+.tile:active { transform: translateY(2px); box-shadow: 0 2px 0 #8a6420; }
+.tile .pts { display: block; font-size: 10px; font-family: system-ui, sans-serif; color: #6b4a1f; font-weight: 400; }
+.rack.melt .tile:hover { border-color: var(--red); box-shadow: 0 0 0 3px rgba(239,68,68,.6); }
+
+/* ---- buttons ---- */
+.actions { display: flex; gap: 10px; justify-content: center; margin: 6px 0 14px; }
+button {
+  font-family: system-ui, sans-serif; font-size: 15px; font-weight: 700;
+  padding: 11px 20px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--panel2); color: var(--cream); cursor: pointer;
+}
+button:hover { border-color: var(--gold); }
+button.primary {
+  background: linear-gradient(180deg, var(--gold2), var(--gold));
+  color: #3a2408; border-color: #8a6420; font-size: 17px; padding: 11px 30px;
+}
+button.primary:disabled { opacity: .45; cursor: default; }
+button.active { border-color: var(--red); color: #fca5a5; }
+button.ghost { background: transparent; }
+
+/* ---- forged words ---- */
+.forged { max-width: 760px; margin: 0 auto; text-align: center; }
+.forged .label { font-size: 12px; letter-spacing: 3px; color: var(--dim); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 8px; }
+.chip {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 20px;
+  padding: 5px 12px; font-size: 14px;
+}
+.chip b { color: var(--gold2); }
+.chip span { color: var(--dim); font-size: 12px; }
+
+/* ---- title / end screens ---- */
+.screen { max-width: 760px; margin: 26px auto 0; text-align: center; }
+.screen h2 { font-family: Georgia, serif; font-size: 44px; margin: 6px 0; color: var(--gold2); }
+.screen .tag { font-size: 18px; color: var(--dim); margin-bottom: 18px; }
+.howto {
+  text-align: left; background: var(--panel); border: 1px solid var(--line);
+  border-radius: 12px; padding: 16px 22px; margin: 0 auto 20px; font-size: 15px; line-height: 1.55;
+}
+.howto h3 { margin: 0 0 6px; color: var(--gold2); font-size: 15px; letter-spacing: 2px; }
+.howto ol { margin: 6px 0 10px; padding-left: 22px; }
+.howto li { margin-bottom: 5px; }
+.howto .twist { border-top: 1px solid var(--line); padding-top: 10px; }
+.howto .twist b { color: var(--ember); }
+.howto kbd {
+  background: #17100a; border: 1px solid var(--line); border-radius: 5px;
+  padding: 1px 7px; font-family: system-ui, sans-serif; font-size: 13px;
+}
+.big { font-size: 20px; padding: 14px 42px; }
+.score-line { font-size: 20px; margin: 8px 0 16px; }
+.score-line b { color: var(--gold2); font-size: 28px; }
+.help-link { background: none; border: none; color: var(--dim); font-size: 13px; text-decoration: underline; padding: 4px 8px; }
+.hidden { display: none !important; }

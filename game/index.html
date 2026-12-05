@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Letter Forge — forge words, keep the fire alive</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>THE LETTER FORGE<small>FORGE WORDS · KEEP THE FIRE ALIVE</small></h1>
+    <div class="hud">
+      <span>Coins <b id="score">0</b></span>
+      <span class="combo zero" id="combo">Combo ×1</span>
+      <span class="flames" id="flames" aria-label="Forge flames"></span>
+      <span>Order <b id="orderNum">1/8</b></span>
+    </div>
+  </header>
+
+  <!-- Title screen: rules, controls and the twist, all on screen. -->
+  <section class="screen" id="screen-title">
+    <h2>The Letter Forge</h2>
+    <p class="tag">Customers come to your forge with orders for words.<br>Forge them from your tiles — and never let the fire go out.</p>
+    <div class="howto">
+      <h3>HOW TO PLAY</h3>
+      <ol>
+        <li>Read the <b>customer's order</b>: a pattern your word must fit, such as “5 letters · ends with ER”.</li>
+        <li><b>Click tiles</b> or <b>type letters</b> to build the word in the tray, then press <b>FORGE</b> (or <kbd>Enter</kbd>).</li>
+        <li>A word that is real <i>and</i> fits the order earns coins, raises your <b>combo</b> and draws fresh tiles.</li>
+        <li>A wrong word cools the forge: lose all <b>3 flames</b> and the fire goes out. Forge all <b>8 orders</b> to win.</li>
+      </ol>
+      <p class="twist"><b>The twist:</b> every letter is fuel. Tiles you spend are gone, and the forge quietly makes sure your rack can always answer the next order — a lucky draw is the forge looking after you. Melt a tile or buy fresh tiles when the rack fights you.</p>
+      <p>Controls: click tiles or type · <kbd>Enter</kbd> forge · <kbd>Backspace</kbd> take a letter back · <kbd>Esc</kbd> clear the tray · click a tray letter to return it.</p>
+    </div>
+    <button class="primary big" id="startBtn">Start forging</button>
+    <p class="tag" style="font-size:13px;margin-top:14px">5,645 real words in the forge's dictionary · no two games deal the same rack</p>
+  </section>
+
+  <!-- Play screen. -->
+  <section id="screen-play" class="hidden">
+    <div class="order">
+      <div class="label" id="orderLabel">CUSTOMER ORDER 1 / 8</div>
+      <div class="pattern" id="orderPattern">5 letters · ends with ER</div>
+      <div class="hint">Forge any real word that fits — the dictionary holds 5,645 words.</div>
+    </div>
+    <div class="tray" id="tray" aria-label="Word you are building"></div>
+    <div class="feedback info" id="feedback"></div>
+    <div class="rack" id="rack" aria-label="Letter tiles"></div>
+    <div class="actions">
+      <button class="primary" id="forgeBtn">FORGE</button>
+      <button id="clearBtn">Clear</button>
+      <button id="meltBtn">Melt a tile (−5)</button>
+      <button id="redrawBtn">New tiles (−10)</button>
+      <button class="ghost" id="helpBtn">How to play</button>
+    </div>
+    <div class="forged">
+      <div class="label">FORGED SO FAR</div>
+      <div class="chips" id="forgedChips"></div>
+    </div>
+  </section>
+
+  <!-- End screen. -->
+  <section class="screen hidden" id="screen-over">
+    <h2 id="overTitle">Master Wordsmith!</h2>
+    <p class="tag" id="overText"></p>
+    <p class="score-line">Final score: <b id="finalScore">0</b> coins</p>
+    <div class="forged">
+      <div class="label">WORDS YOU FORGED</div>
+      <div class="chips" id="overChips"></div>
+    </div>
+    <p style="margin-top:20px"><button class="primary big" id="againBtn">Forge again</button></p>
+  </section>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
